@@ -1,0 +1,80 @@
+# Gitleaks configuration for secret detection
+title = "YieldBridge Security Configuration"
+
+[extend]
+useDefault = true
+
+[[rules]]
+id = "stellar-secret-key"
+description = "Stellar Secret Key"
+regex = '''S[A-Z0-9]{55}'''
+keywords = ["stellar", "secret"]
+
+[[rules]]
+id = "stellar-mnemonic"
+description = "Stellar 12/24 word mnemonic"
+regex = '''(?i)(\w+\s+){11,23}\w+'''
+keywords = ["mnemonic", "seed phrase"]
+[rules.allowlist]
+paths = [
+    '''test_snapshots/''',
+    '''.*\.test\.(ts|js|rs)$''',
+]
+
+[[rules]]
+id = "soroban-contract-id"
+description = "Soroban Contract ID (potential sensitive)"
+regex = '''C[A-Z0-9]{55}'''
+keywords = ["contract"]
+[rules.allowlist]
+paths = [
+    '''test_snapshots/''',
+    '''.*\.test\.(ts|js|rs)$''',
+    '''README\.md''',
+]
+
+[[rules]]
+id = "private-key-generic"
+description = "Generic Private Key"
+regex = '''(?i)(private[_-]?key|priv[_-]?key|secret[_-]?key)['"]?\s*[:=]\s*['"]?[A-Za-z0-9+/=]{32,}'''
+keywords = ["private", "secret"]
+
+[[rules]]
+id = "aws-access-key"
+description = "AWS Access Key"
+regex = '''AKIA[0-9A-Z]{16}'''
+keywords = ["aws", "access"]
+
+[[rules]]
+id = "jwt-token"
+description = "JWT Token"
+regex = '''eyJ[A-Za-z0-9-_=]+\.eyJ[A-Za-z0-9-_=]+\.[A-Za-z0-9-_.+/=]+'''
+keywords = ["jwt", "token"]
+[rules.allowlist]
+paths = [
+    '''.*\.test\.(ts|js)$''',
+]
+
+[[rules]]
+id = "env-file-secrets"
+description = "Environment file with secrets"
+regex = '''(?i)(api[_-]?key|secret|password|token)['"]?\s*[:=]\s*['"]?[^\s'"]+'''
+path = '''^\.env'''
+
+[allowlist]
+description = "Global allowlist"
+paths = [
+    '''test_snapshots/.*''',
+    '''node_modules/.*''',
+    '''target/.*''',
+    '''dist/.*''',
+    '''\.cargo/.*''',
+]
+commits = []
+stopwords = [
+    "example",
+    "test",
+    "mock",
+    "sample",
+    "placeholder",
+]

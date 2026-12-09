@@ -10,6 +10,7 @@
 
 <p align="center">
   <a href="https://github.com/YieldBridge-Labs/yieldbridge-app/actions/workflows/ci.yml"><img src="https://github.com/YieldBridge-Labs/yieldbridge-app/actions/workflows/ci.yml/badge.svg" alt="CI Status" /></a>
+  <a href="https://github.com/YieldBridge-Labs/yieldbridge-app/actions/workflows/security-scan.yml"><img src="https://github.com/YieldBridge-Labs/yieldbridge-app/actions/workflows/security-scan.yml/badge.svg" alt="Security Scan" /></a>
   <a href="https://stellar.org"><img src="https://img.shields.io/badge/Stellar-Soroban%20SDK%20v28-blue.svg" alt="Soroban SDK 28" /></a>
   <a href="https://soroban-testnet.stellar.org"><img src="https://img.shields.io/badge/Network-Testnet%20RPC-green.svg" alt="Testnet Live" /></a>
   <a href="https://www.typescriptlang.org"><img src="https://img.shields.io/badge/TypeScript-Strict%205.x-3178c6.svg" alt="TypeScript" /></a>
@@ -163,6 +164,42 @@ The dashboard connects directly to live Soroban RPC testnet nodes (`https://soro
 - **Stream Progress Tracker:** Computes vesting completion dynamically based on on-chain `period_finish` and `stream_duration`.
 - **Freighter Integration:** Binds wallet signing to `claim`, `inject_yield`, and `set_shares` contract invocations.
 - **Zero Mock Fallbacks:** Initialized with live zero defaults; displays real on-chain ledger sequence and explorer verification links (`https://stellar.expert/explorer/testnet/tx/...`).
+
+---
+
+## Security
+
+YieldBridge implements comprehensive malware screening and supply chain security measures:
+
+🔒 **Automated Security Scanning**
+- Malware pattern detection on every commit
+- Dependency vulnerability auditing (Rust + Node.js)
+- Secret detection preventing credential leaks
+- Source verification for all dependencies
+
+📊 **What's Protected**
+- Code obfuscation patterns
+- Package typosquatting (e.g., `stelllar-sdk` vs `stellar-sdk`)
+- Suspicious install hooks and scripts
+- Unauthorized network calls
+- Credential harvesting patterns
+
+🚀 **Quick Start for Contributors**
+```bash
+# Run security scan locally
+python3 .github/scripts/malware_scan.py
+
+# Install pre-commit hooks (optional)
+chmod +x .github/scripts/pre-commit-security.sh
+ln -s ../../.github/scripts/pre-commit-security.sh .git/hooks/pre-commit
+```
+
+📖 **Learn More**
+- **[Security Setup Guide](SECURITY_SETUP.md)** - Quick start for contributors
+- **[Security Policy](SECURITY.md)** - Full policy and vulnerability reporting
+- **[Architectural Audit](AUDIT_REPORT.md)** - Contract security audit
+
+All security checks run automatically in CI/CD. See [`.github/workflows/security-scan.yml`](.github/workflows/security-scan.yml) for details.
 
 ---
 
