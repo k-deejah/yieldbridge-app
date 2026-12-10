@@ -31,6 +31,7 @@ jobs:
         with:
           name: security-scan-results
           path: malware-scan-report.txt
+          if-no-files-found: ignore
 
   test-and-build:
     runs-on: ubuntu-latest
